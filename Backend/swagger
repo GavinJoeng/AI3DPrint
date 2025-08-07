@@ -1,0 +1,272 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "3D打印服務API",
+    "description": "3D打印服務的RESTful API文檔",
+    "version": "1.0.0",
+    "contact": {
+      "name": "API Support",
+      "email": "support@3dprint.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5001",
+      "description": "開發服務器"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "用戶ID"
+          },
+          "username": {
+            "type": "string",
+            "description": "用戶名"
+          },
+          "email": {
+            "type": "string",
+            "description": "郵箱"
+          },
+          "phone": {
+            "type": "string",
+            "description": "電話"
+          },
+          "is_active": {
+            "type": "boolean",
+            "description": "是否激活"
+          },
+          "is_admin": {
+            "type": "boolean",
+            "description": "是否管理員"
+          },
+          "is_guest": {
+            "type": "boolean",
+            "description": "是否遊客"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "創建時間"
+          }
+        }
+      },
+      "Task": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "任務ID"
+          },
+          "task_uuid": {
+            "type": "string",
+            "description": "任務UUID"
+          },
+          "user_id": {
+            "type": "integer",
+            "description": "用戶ID"
+          },
+          "status": {
+            "type": "string",
+            "description": "任務狀態"
+          },
+          "ai_progress": {
+            "type": "integer",
+            "description": "AI處理進度"
+          },
+          "conversion_progress": {
+            "type": "integer",
+            "description": "轉換進度"
+          },
+          "print_progress": {
+            "type": "integer",
+            "description": "打印進度"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "創建時間"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/user/register": {
+      "post": {
+        "summary": "用戶註冊",
+        "description": "註冊新用戶",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "is_admin": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "註冊成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "註冊失敗"
+          }
+        }
+      }
+    },
+    "/api/user/login": {
+      "post": {
+        "summary": "用戶登入",
+        "description": "用戶登入獲取token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "password": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "登入成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "登入失敗"
+          }
+        }
+      }
+    },
+    "/api/upload": {
+      "post": {
+        "summary": "上傳文件",
+        "description": "上傳圖片文件創建任務",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "圖片文件"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "上傳成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "上傳失敗"
+          }
+        }
+      }
+    },
+    "/api/status/{task_id}": {
+      "get": {
+        "summary": "獲取任務狀態",
+        "description": "獲取指定任務的處理狀態",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "任務ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "獲取成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "任務不存在"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+aniso8601==10.0.1
+attrs==25.3.0
+blinker @ file:///home/conda/feedstock_root/build_artifacts/blinker_1731096409132/work
+certifi==2025.7.14
+charset-normalizer==3.4.2
+click==8.2.1
+coverage==7.10.1
+exceptiongroup==1.3.0
+execnet==2.1.1
+Flask @ file:///home/conda/feedstock_root/build_artifacts/flask_1747203985407/work
+flask-cors @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_flask-cors_1749615415/work
+flask-restx==1.3.0
+Flask-SQLAlchemy==3.1.1
+idna==3.10
+importlib_metadata @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_importlib-metadata_1747934053/work
+importlib_resources==6.5.2
+iniconfig==2.1.0
+itsdangerous @ file:///home/conda/feedstock_root/build_artifacts/itsdangerous_1733308265247/work
+Jinja2 @ file:///home/conda/feedstock_root/build_artifacts/jinja2_1741263328855/work
+jsonschema==4.25.0
+jsonschema-specifications==2025.4.1
+MarkupSafe @ file:///home/conda/feedstock_root/build_artifacts/markupsafe_1733219583522/work
+numpy==2.2.6
+packaging==25.0
+pluggy==1.6.0
+psutil==5.9.5
+PyJWT==2.10.1
+PyMySQL==1.1.1
+pytest==7.4.3
+pytest-cov==4.1.0
+pytest-flask==1.3.0
+pytest-mock==3.12.0
+pytest-xdist==3.3.1
+pytz==2025.2
+referencing==0.36.2
+requests==2.32.4
+rpds-py==0.26.0
+SQLAlchemy==2.0.41
+tomli==2.2.1
+trimesh==4.7.1
+typing_extensions==4.14.1
+urllib3==2.5.0
+Werkzeug @ file:///home/conda/feedstock_root/build_artifacts/werkzeug_1733160440960/work
+zipp @ file:///home/conda/feedstock_root/build_artifacts/zipp_1749421620841/work
