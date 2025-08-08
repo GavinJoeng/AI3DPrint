@@ -2,7 +2,8 @@ from datetime import timedelta
 import os
 
 class Config:
-    SQLALCHEMY_DATABASE_URI = 'mysql+pymysql://root:GavinJoeng@localhost:3306/figurine_db'
+    # 使用SQLite簡化部署，也可以使用MySQL
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or 'sqlite:///app.db'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     UPLOAD_FOLDER = './static/uploads/'
     MODEL_FOLDER = './static/output_models/'

@@ -26,7 +26,7 @@
       </div>
 
       <!-- 標題區域 -->
-        <div :class="['relative z-10 p-8 text-center h-[738px]', !isLogin && 'max-h-[600px] overflow-y-auto']">
+        <div :class="['relative z-10 p-8 text-center h-[738px] overflow-y-auto']">
         <div class="mb-8">
           <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6 backdrop-blur-sm border border-white/30">
             <svg
@@ -248,6 +248,18 @@
           </div>
 
           <div class="mt-4 space-y-3">
+            <!-- 游客登录按钮 -->
+            <button
+              @click="guestLogin"
+              :disabled="loading"
+              class="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-gradient-to-r from-blue-500 to-purple-600 backdrop-blur-sm border border-white/30 rounded-xl text-white hover:from-blue-600 hover:to-purple-700 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+              </svg>
+              <span>游客登录</span>
+            </button>
+
             <button
               @click="socialLogin('google')"
               class="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/30 rounded-xl text-white hover:bg-white/20 transition-colors"
@@ -271,6 +283,13 @@
               <span>{{ isLogin ? '登錄' : '註冊' }} GitHub</span>
             </button>
           </div>
+        </div>
+
+        <!-- 游客登录说明 -->
+        <div class="mt-4 text-center">
+          <p class="text-xs text-white/60">
+            游客登录可以体验基本功能，但部分高级功能需要注册账户
+          </p>
         </div>
       </div>
       </div>
@@ -379,6 +398,20 @@ const handleRegister = async () => {
 
 const forgotPassword = () => {
   toast.info('密碼重置功能即將推出')
+}
+
+const guestLogin = async () => {
+  loading.value = true
+  try {
+    const success = await userStore.guestLogin()
+    if (success) {
+      closeModal()
+    }
+  } catch (error) {
+    toast.error('游客登录失败，请稍后再试')
+  } finally {
+    loading.value = false
+  }
 }
 
 const socialLogin = (provider: string) => {

@@ -27,8 +27,8 @@
         
         <ModelViewer
           v-else
-          :model-url="modelUrl"
-          :file-type="fileType"
+          :model-url="modelUrl || ''"
+          :file-type="fileType || 'obj'"
         />
       </v-card-text>
       

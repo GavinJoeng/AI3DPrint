@@ -1,8 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useUserStore } from '@/stores/user'
+import { globalState, showAuthModal } from '@/utils/eventBus'
 import HomeView from '@/views/HomeView.vue'
-import LoginView from '@/views/LoginView.vue'
-import RegisterView from '@/views/RegisterView.vue'
 import UploadView from '@/views/UploadView.vue'
 import TasksView from '@/views/TasksView.vue'
 import TaskDetailView from '@/views/TaskDetailView.vue'
@@ -12,6 +11,7 @@ import AdminView from '@/views/AdminView.vue'
 import AboutView from '@/views/AboutView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 import DemoView from '@/views/DemoView.vue'
+import InnovationView from '@/views/InnovationView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -21,18 +21,6 @@ const router = createRouter({
       name: 'home',
       component: HomeView,
       meta: { title: '首页 - AI3D打印服务' }
-    },
-    {
-      path: '/login',
-      name: 'login',
-      component: LoginView,
-      meta: { title: '登录 - AI3D打印服务' }
-    },
-    {
-      path: '/register',
-      name: 'register',
-      component: RegisterView,
-      meta: { title: '注册 - AI3D打印服务' }
     },
     {
       path: '/upload',
@@ -80,6 +68,15 @@ const router = createRouter({
       }
     },
     {
+      path: '/innovation',
+      name: 'innovation',
+      component: InnovationView,
+      meta: { 
+        title: '创新功能 - AI3D打印服务',
+        requiresAuth: true 
+      }
+    },
+    {
       path: '/admin',
       name: 'admin',
       component: AdminView,
@@ -121,7 +118,10 @@ router.beforeEach((to, from, next) => {
 
   // 检查是否需要认证
   if (to.meta.requiresAuth && !userStore.isAuthenticated) {
-    next('/login')
+    // 显示登录弹窗而不是跳转到登录页面
+    showAuthModal()
+    // 阻止导航，保持在当前页面
+    next(false)
     return
   }
 

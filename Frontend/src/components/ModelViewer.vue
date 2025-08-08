@@ -197,11 +197,17 @@ const toggleWireframe = () => {
   if (model) {
     wireframe.value = !wireframe.value
     if (model instanceof THREE.Mesh) {
-      (model.material as THREE.Material).wireframe = wireframe.value
+      const material = model.material as THREE.MeshBasicMaterial | THREE.MeshPhongMaterial
+      if (material) {
+        material.wireframe = wireframe.value
+      }
     } else if (model instanceof THREE.Group) {
       model.traverse((child) => {
         if (child instanceof THREE.Mesh) {
-          (child.material as THREE.Material).wireframe = wireframe.value
+          const material = child.material as THREE.MeshBasicMaterial | THREE.MeshPhongMaterial
+          if (material) {
+            material.wireframe = wireframe.value
+          }
         }
       })
     }

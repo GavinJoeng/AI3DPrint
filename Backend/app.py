@@ -9,6 +9,7 @@ from controllers.admin_controller import admin_bp
 from controllers.metric_controller import metric_bp
 from controllers.exception_controller import exception_bp
 from controllers.api_docs_controller import api_docs_bp
+from controllers.innovation_controller import innovation_bp
 from config.config import Config
 from models.base import init_db
 import os
@@ -21,7 +22,7 @@ if IS_DEVELOPMENT:
     app = Flask(__name__)
     
     # 配置CORS
-    CORS(app, origins=['http://localhost:5173'], supports_credentials=True)
+    CORS(app, origins=['http://localhost:5173', 'http://127.0.0.1:5173'], supports_credentials=True)
     
     # 添加静态文件服务
     @app.route('/uploads/<path:filename>')
@@ -69,6 +70,7 @@ app.register_blueprint(admin_bp, url_prefix='/api/admin')
 app.register_blueprint(metric_bp, url_prefix='/api/metrics')
 app.register_blueprint(exception_bp, url_prefix='/api/exception')
 app.register_blueprint(api_docs_bp, url_prefix='/api/api-docs')
+app.register_blueprint(innovation_bp, url_prefix='/api/innovation')
 
 # 初始化資料庫
 init_db(app)
@@ -84,4 +86,4 @@ if __name__ == '__main__':
     MetricService.start_performance_monitoring()
     MetricService.start_aggregation_scheduler()
     ExceptionService.start_exception_monitoring()
-    app.run(debug=True, port=5001)
+    app.run(debug=True, port=5001, host='0.0.0.0')

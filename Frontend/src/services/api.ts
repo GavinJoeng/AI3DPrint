@@ -113,4 +113,59 @@ export const metricsAPI = {
   getUsageMetrics: (params?: any) => api.get('/metrics/usage', { params }),
 }
 
+// 创新功能相关API
+export const innovationAPI = {
+  // 图片分析
+  analyzeImage: (file: File) => {
+    const formData = new FormData()
+    formData.append('file', file)
+    return api.post('/innovation/analyze-image', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    })
+  },
+  
+  // 可打印性检查
+  checkPrintability: (meshPath: string) => api.post('/innovation/check-printability', { mesh_path: meshPath }),
+  
+  // 自动修复
+  autoFixMesh: (meshPath: string) => api.post('/innovation/auto-fix', { mesh_path: meshPath }),
+  
+  // 渐进式预览
+  generatePreviews: (meshPath: string, taskId: string) => api.post('/innovation/generate-previews', { 
+    mesh_path: meshPath, 
+    task_id: taskId 
+  }),
+  
+  // 预览状态
+  getPreviewStatus: (taskId: string) => api.get(`/innovation/preview-status/${taskId}`),
+  
+  // 尺寸校准
+  calibrateScale: (data: any) => api.post('/innovation/calibrate-scale', data),
+  
+  // 验证校准
+  validateCalibration: (data: any) => api.post('/innovation/validate-calibration', data),
+  
+  // SLA管理
+  registerTask: (taskId: string, taskType: string) => api.post('/innovation/register-task', { 
+    task_id: taskId, 
+    task_type: taskType 
+  }),
+  
+  startTask: (taskId: string) => api.post(`/innovation/start-task/${taskId}`),
+  
+  completeTask: (taskId: string, success: boolean, errorMessage?: string) => api.post(`/innovation/complete-task/${taskId}`, {
+    success,
+    error_message: errorMessage
+  }),
+  
+  getTaskStatus: (taskId: string) => api.get(`/innovation/task-status/${taskId}`),
+  
+  getSLAStats: () => api.get('/innovation/sla-stats'),
+  
+  // 创新功能摘要
+  getInnovationSummary: () => api.get('/innovation/innovation-summary'),
+}
+
 export default api 
